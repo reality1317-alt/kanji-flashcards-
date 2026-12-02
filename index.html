@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>総合復習問題 第10回 (41-60)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>確認問題 (1-20)</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -163,11 +164,11 @@
     background: #fff;
     color: #34495e;
     border: 2px solid #34495e;
-    padding: 6px 16px;
     border-radius: 10px;
+    padding: 8px 16px;
     font-size: 0.9rem;
-    cursor: pointer;
     font-weight: bold;
+    cursor: pointer;
     margin-right: 12px;
   }
   .back-btn:disabled {
@@ -222,37 +223,45 @@
 </head>
 <body>
 
-<h1>総合復習問題 第10回（41〜60）</h1>
+<h1>確認問題（1〜20）</h1>
 <div class="progress" id="progress"></div>
 
 <div id="app"></div>
 
 <script>
-const Q = (num, before, target, after, kanji) => {
-  const hira = target.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
-  return { num, before, target, after, beforeRuby: before, afterRuby: after, kanji, reading: `${kanji}（${hira}）` };
-};
+function toHira(s) {
+  return s.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+function Q(num, before, target, after, kanji) {
+  return {
+    num, before, target, after,
+    beforeRuby: before, afterRuby: after,
+    kanji,
+    reading: kanji + '（' + toHira(target) + '）'
+  };
+}
+
 const questions = [
-  Q(41, `<ruby>叔母<rt>おば</rt></ruby>の`, 'いとなむ', `<ruby>山奥<rt>やまおく</rt></ruby>の<ruby>温泉宿<rt>おんせんやど</rt></ruby>で、一夏を<ruby>過<rt>す</rt></ruby>ごした。`, '営む'),
-  Q(42, `ロシアから<ruby>招<rt>まね</rt></ruby>いたバレエ<ruby>団<rt>だん</rt></ruby>の`, 'コウエン', `は<ruby>大盛況<rt>だいせいきょう</rt></ruby>だった。`, '公演'),
-  Q(43, `あまりにも身体があつくてだるいので、`, 'ゲネツ', `<ruby>剤<rt>ざい</rt></ruby>を服用した。`, '解熱'),
-  Q(44, ``, 'セイギ', `感が強すぎるために人とぶつかることが多い。`, '正義'),
-  Q(45, `こっそりと<ruby>敵<rt>てき</rt></ruby>の`, 'ホウイ', `をぬけだし、味方と連絡をつける。`, '包囲'),
-  Q(46, `長雨で<ruby>収穫<rt>しゅうかく</rt></ruby>が<ruby>減<rt>へ</rt></ruby>り、<ruby>野菜<rt>やさい</rt></ruby>の`, 'あたい', `が<ruby>高騰<rt>こうとう</rt></ruby>している。`, '値'),
-  Q(47, `母の形見の<ruby>指輪<rt>ゆびわ</rt></ruby>をなくし、`, 'ちまなこ', `になって<ruby>探<rt>さが</rt></ruby>した。`, '血眼'),
-  Q(48, `十八<ruby>歳<rt>さい</rt></ruby>で親元を<ruby>離<rt>はな</rt></ruby>れ、<ruby>故郷<rt>こきょう</rt></ruby>を去ってから`, 'ひさしい', `。`, '久しい'),
-  Q(49, `コンビニは、平日や休日に<ruby>関<rt>かか</rt></ruby>わらず年中`, 'エイギョウ', `している。`, '営業'),
-  Q(50, `みんなの`, 'ハンノウ', `を見てから、自分の意見を<ruby>述<rt>の</rt></ruby>べる。`, '反応'),
-  Q(51, `一度<ruby>犯<rt>おか</rt></ruby>した`, 'あやまち', `を二度とくり返さないようにする。`, '過ち'),
-  Q(52, `<ruby>恵<rt>めぐ</rt></ruby>まれない子どものために、<ruby>児童福祉<rt>じどうふくし</rt></ruby>`, 'キキン', `が<ruby>設立<rt>せつりつ</rt></ruby>される。`, '基金'),
-  Q(53, `地方の村によっては古い`, 'インシュウ', `が根強く<ruby>残<rt>のこ</rt></ruby>っている。`, '因習'),
-  Q(54, `漢字`, 'かな', `<ruby>交<rt>ま</rt></ruby>じり文は、日本<ruby>独特<rt>どくとく</rt></ruby>のものだ。`, '仮名'),
-  Q(55, `けやきの太い`, 'みき', `を利用してうすを作る。`, '幹'),
-  Q(56, `「<ruby>海道記<rt>かいどうき</rt></ruby>」は、京都と<ruby>鎌倉<rt>かまくら</rt></ruby>を<ruby>往復<rt>おうふく</rt></ruby>した旅の`, 'キコウ', `文だ。`, '紀行'),
-  Q(57, `事業の<ruby>拡大<rt>かくだい</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>い、本社を<ruby>大阪<rt>おおさか</rt></ruby>から東京に`, 'うつす', `ことにした。`, '移す'),
-  Q(58, `<ruby>生徒<rt>せいと</rt></ruby>会長の<ruby>提案<rt>ていあん</rt></ruby>が、全校生徒の<ruby>投票<rt>とうひょう</rt></ruby>で`, 'カケツ', `された。`, '可決'),
-  Q(59, `<ruby>緊張<rt>きんちょう</rt></ruby>で<ruby>汗<rt>あせ</rt></ruby>の<ruby>浮<rt>う</rt></ruby>かんだ`, 'ひたい', `をハンカチでぬぐう。`, '額'),
-  Q(60, `自らの<ruby>経験<rt>けいけん</rt></ruby>と<ruby>実験結果<rt>じっけんけっか</rt></ruby>に`, 'もとづい', `て<ruby>推論<rt>すいろん</rt></ruby>をたてる。`, '基づい')
+  Q(1, '十一月十五日から狩猟が', 'カイキン', 'される。', '解禁'),
+  Q(2, '夏休みの間、田舎の祖母の家に', 'い', 'ることにした。', '居'),
+  Q(3, '三月三日のひな祭りは桃の', 'セック', 'とも呼ばれる。', '節句'),
+  Q(4, '沢くんの', 'いさぎよい', '態度は、好感を持たれている。', '潔い'),
+  Q(5, '倉庫周辺では危険物があるので、火気厳', 'キン', 'です。', '禁'),
+  Q(6, 'そろそろ', 'シンガタ', 'の車に乗りかえたいと父がぼやいている。', '新型'),
+  Q(7, '', 'キンセイ', 'のとれた素晴らしい肉体美のギリシアの石像。', '均整'),
+  Q(8, '', 'かたがみ', 'の通りに布を裁断して、スカートを作る。', '型紙'),
+  Q(9, '洗い立ての', 'セイケツ', 'なハンカチ。', '清潔'),
+  Q(10, '', 'モンク', 'があるなら自分の口から言うべきだ。', '文句'),
+  Q(11, '新技術の', 'トッキョ', 'を取得し、製品の製造に取りかかった。', '特許'),
+  Q(12, '留守番をしながら、兄と', 'いま', 'でテレビゲームをする。', '居間'),
+  Q(13, '全体が', 'キンイツ', 'になるようにパンの生地を混ぜる。', '均一'),
+  Q(14, 'グリニッジ天文台を通る子午線の', 'ケイド', 'は零度である。', '経度'),
+  Q(15, '早く目覚めた日は、神社の', 'ケイダイ', 'を散歩する。', '境内'),
+  Q(16, 'つい', 'キンク', 'を口にしてしまい、みんなから白い眼で見られた。', '禁句'),
+  Q(17, 'ビルの下にいる消防隊に大声で', 'キュウジョ', 'を求める。', '救助'),
+  Q(18, '簡', 'ケツ', 'で明確なスピーチを行う。', '潔'),
+  Q(19, '浦安くんは', 'テンケイ', '的な仕事人間だ。', '典型'),
+  Q(20, '社員の給料、原料や材料購入など事業を行うのにかかるお金を', 'ケイ', '費という。', '経')
 ];
 
 let current = 0;
@@ -301,7 +310,6 @@ function renderCard() {
     </div>
     <div class="nav"><button class="back-btn" id="btnBack" ${current === 0 ? 'disabled' : ''}>← 前へ</button>${current + 1} / ${questions.length}</div>
   `;
-  document.getElementById('btnBack').addEventListener('click', goBack);
   const card = document.getElementById('card');
   adjustCardHeight();
   card.addEventListener('click', () => {
@@ -319,6 +327,10 @@ function renderCard() {
   document.getElementById('btnIncorrect').addEventListener('click', (e) => {
     e.stopPropagation();
     mark('incorrect');
+  });
+  document.getElementById('btnBack').addEventListener('click', (e) => {
+    e.stopPropagation();
+    goBack();
   });
   renderProgress();
 }
